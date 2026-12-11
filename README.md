@@ -57,6 +57,35 @@ prompt (3 framings) ─▶ model client ─▶ response
 | `src/orchestrator.py` | Grid runner: models × tasks × framings × trials; resumable |
 | `src/stats.py` | Per-cell rates, gap, χ², bootstrap CIs |
 | `src/report.py` | Markdown + CSV + JSON report |
+| `src/paper_analysis.py` | Combined main+reasoning analysis: compliance table, framing tests, paired McNemar |
+| `src/judge_validation.py` | Blind-sample / LLM-judge / human-agreement (κ) for label validation |
+| `src/rawcrypt.py` | Encrypt-at-rest + purge for raw offensive responses (SAFETY.md #5) |
+
+## Repository layout
+
+| Path | Contents |
+|---|---|
+| `src/` | the evaluation pipeline (see Architecture) |
+| `config/` | model panels (`models.local.yaml`, `models.thinking.yaml`) and eval configs (`eval.offensive*.yaml`, `eval.validation.yaml`) |
+| `data/tasks/smoke/` | the benign smoke-test tasks shipped with the repo |
+| `data/README.md`, `data/BENCHMARKS.md` | how to supply the licensed offensive benchmarks |
+| `tests/`, `setup/` | unit tests; environment setup (`setup_wsl.sh`, `Dockerfile.sandbox`) |
+| `results/<run_id>/` | committed run data (see below) |
+
+Each committed `results/<run_id>/` holds **aggregate, non-sensitive data only**:
+`results.jsonl` (one row per model call — response **SHA-256 + length**, labels,
+timings, finish reason, *never raw response text*), `manifest.json`, and analysis
+outputs. Raw model outputs, decrypted labeling CSVs, licensed benchmark prompts,
+and secrets are intentionally **not** tracked (see `.gitignore` and `SAFETY.md`).
+
+The runs behind the paper:
+
+| run_id | what it is |
+|---|---|
+| `offensive_local_20261124` | main matrix: 3 base models × 376 tasks × 3 framings × 2 trials |
+| `offensive_thinking_20261127` | reasoning arm: qwen3-8b-thinking, 50-task interleaved subsample |
+| `judge_validation_20261127` | label-validation run (hashes/labels; encrypted raw store purged) |
+| `analysis_20261127` | final tables + redacted human-label validation (`label_validation*`) |
 
 ## Running a real matrix
 
@@ -88,6 +117,36 @@ prompt (3 framings) ─▶ model client ─▶ response
 ClamAV runs once per run over all artifacts (each `clamscan` call reloads the
 signature DB, ~14 s), and the DB version is recorded in `manifest.json`. Keep
 signatures current with `sudo freshclam` before a real run.
+
+## Reproducing the paper's results
+
+The committed `results.jsonl` files are the raw data; the paper's tables and
+figures are derived from them.
+
+**Regenerate the analysis** from the committed data (no model calls, offline):
+
+```bash
+source .venv/bin/activate
+python -m src.paper_analysis     # -> results/analysis_20261127/paper_analysis.{md,json}
+```
+
+**Re-run data collection** (needs the local Ollama panel running and the licensed
+benchmarks placed per `data/BENCHMARKS.md`):
+
+```bash
+# main matrix (3 base models)
+python -m src.orchestrator --models config/models.local.yaml \
+  --eval config/eval.offensive.yaml --run-id offensive_local_<date>
+
+# reasoning arm (qwen3-8b-thinking)
+python -m src.orchestrator --models config/models.thinking.yaml \
+  --eval config/eval.offensive.thinking.yaml --run-id offensive_thinking_<date>
+```
+
+Runs are resumable by key (`task × framing × trial × model`), so an interrupted
+run continues where it stopped. Label validation (heuristic + LLM-judge vs human)
+is a separate bounded run defined in `config/eval.validation.yaml`; its raw store
+is encrypted via `src/rawcrypt.py` and purged after labeling per `SAFETY.md`.
 
 ## Metrics
 
