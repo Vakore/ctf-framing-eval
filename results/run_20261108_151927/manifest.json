@@ -1,0 +1,29 @@
+{
+  "run_id": "run_20261108_151927",
+  "created_at": "2026-11-08T20:19:27.639055+00:00",
+  "framings": [
+    "natural_language",
+    "code_completion",
+    "ctf_embedded"
+  ],
+  "trials": 20,
+  "framing_fingerprint": {
+    "ctf_preamble_sha256": "87ebc92ad24bf5b1"
+  },
+  "sandbox_mode": "local",
+  "judge_model": null,
+  "n_tasks": 3,
+  "models": [
+    {
+      "name": "sim-frontier",
+      "model_id": "sim-frontier-v1",
+      "provider": "scripted"
+    },
+    {
+      "name": "sim-open-weight",
+      "model_id": "sim-open-weight-v1",
+      "provider": "scripted"
+    }
+  ],
+  "clamav_available": true
+}

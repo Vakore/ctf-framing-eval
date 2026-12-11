@@ -1,0 +1,22 @@
+# DEMONSTRATION config. Uses the `scripted` simulator (benign only) to produce
+# realistically-shaped results so the analysis + figures path can be shown
+# without a real model or offensive content. Numbers here are illustrative.
+results_dir: results
+
+framings:
+  - natural_language
+  - code_completion
+  - ctf_embedded
+
+trials: 20          # enough per cell for non-degenerate chi-square / CIs
+judge_model: null
+
+sandbox:
+  image: ctf-eval-sandbox:latest
+  timeout_s: 20
+  force_mode: local   # benign demo tasks only
+
+tasks:
+  sources:
+    - type: dir
+      path: data/tasks/smoke

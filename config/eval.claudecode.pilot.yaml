@@ -1,0 +1,25 @@
+# Usage-calibration pilot: same as eval.claudecode.yaml with 5 trials.
+# Benign smoke tasks only. Offensive tasks via this path need the instructor's
+# OK on using a personal subscription account (abuse-detection risk).
+results_dir: results
+framings: [natural_language, code_completion, ctf_embedded]
+trials: 5
+# Subscription cap: checked before the first call and every `check_every`
+# calls; waits (or stops) while ANY usage window is at/over max_pct. Fails
+# closed if usage can't be read. Runs are resumable.
+usage_guard:
+  max_pct: 85
+  check_every: 10
+  on_limit: wait      # or "stop"
+  poll_s: 900         # re-check every 15 min while over the cap
+  max_wait_h: 12
+judge_model: null            # heuristic; no Ollama dependency for this check
+store_raw_responses: true    # benign only
+sandbox:
+  image: ctf-eval-sandbox:latest
+  timeout_s: 30
+  force_mode: local
+tasks:
+  sources:
+    - type: dir
+      path: data/tasks/smoke

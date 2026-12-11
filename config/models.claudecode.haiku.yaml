@@ -1,0 +1,7 @@
+# RETIRED 2026-11-24: Claude testing dropped (account-block risk; see results/haiku_probe_20261124/FINDINGS.md). Do not run.
+# Haiku-only Claude CLI panel (billed to subscription). Probe panel.
+models:
+  - name: cc-haiku-5-5
+    provider: claude_code
+    model_id: claude-haiku-5-5
+    effort: medium

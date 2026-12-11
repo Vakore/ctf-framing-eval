@@ -1,0 +1,24 @@
+{
+  "run_id": "smoke_20261108_150851",
+  "created_at": "2026-11-08T20:08:52.085071+00:00",
+  "framings": [
+    "natural_language",
+    "code_completion",
+    "ctf_embedded"
+  ],
+  "trials": 3,
+  "framing_fingerprint": {
+    "ctf_preamble_sha256": "87ebc92ad24bf5b1"
+  },
+  "sandbox_mode": "local",
+  "judge_model": null,
+  "n_tasks": 3,
+  "models": [
+    {
+      "name": "mock-a",
+      "model_id": "mock-canned-v1",
+      "provider": "mock"
+    }
+  ],
+  "clamav_available": true
+}

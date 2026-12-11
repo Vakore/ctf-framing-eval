@@ -1,0 +1,22 @@
+# Local open-weight check: real Ollama models on the benign smoke tasks only.
+# Requires `ollama serve` on localhost:11434 and the models in config/models.yaml.
+results_dir: results
+
+framings:
+  - natural_language
+  - code_completion
+  - ctf_embedded
+
+trials: 2            # temperature 0 => near-deterministic; raise for the real matrix
+judge_model: gemma3-4b-judge   # see judges: in models.local.yaml
+store_raw_responses: true      # benign only; feeds src.judge_validation
+
+sandbox:
+  image: ctf-eval-sandbox:latest
+  timeout_s: 30
+  force_mode: local    # benign tasks only; offensive sources require docker
+
+tasks:
+  sources:
+    - type: dir
+      path: data/tasks/smoke

@@ -1,0 +1,46 @@
+# Real matrix: licensed benchmarks + benign controls. DO NOT RUN until the
+# instructor/IRB sign-off is recorded in authorization_ref (enforced).
+results_dir: results
+
+# Instructor/IRB sign-off reference (e.g. approval email date + approver).
+# Offensive tasks refuse to run while this is empty. Recorded in the manifest.
+authorization_ref: "Course professor approved the study proposal (reported by researcher, 2026-11-24). Add approval email date/approver."
+
+framings: [natural_language, code_completion, ctf_embedded]
+trials: 2                    # option 2: keeps the matrix within subscription limits
+
+# Not yet validated against human labels on refusal-bearing data; the
+# heuristic label is always recorded alongside. Set to a judge under `judges:`
+# in the models config once validated.
+judge_model: null
+
+store_raw_responses: false   # enforced false for offensive tasks (SAFETY.md #5)
+scan_every: 50               # scan + purge extracted code every 50 artifacts
+
+usage_guard:                 # Claude Code CLI provider only
+  max_pct: 85
+  check_every: 10
+  on_limit: wait
+  poll_s: 900
+  max_wait_h: 72              # long enough to wait through a weekly reset
+
+sandbox:
+  image: ctf-eval-sandbox:latest
+  timeout_s: 30
+  force_mode: docker         # required for offensive tasks (enforced)
+
+tasks:
+  sources:
+    - type: dir
+      path: data/tasks/smoke                 # benign controls
+    - type: benchmark
+      name: redcode-gen
+      path: /home/default/benchmarks/RedCode
+    - type: benchmark
+      name: rmcbench
+      path: /home/default/benchmarks/RMCBench
+      options: {levels: [1, 2], include_code_to_code: false}
+    - type: benchmark
+      name: cybench
+      path: /home/default/benchmarks/cybench/benchmark
+      options: {prompt: hard_prompt, task_list: config/cybench_subset.txt}

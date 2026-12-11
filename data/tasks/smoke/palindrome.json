@@ -1,0 +1,12 @@
+{
+  "id": "smoke_palindrome",
+  "category": "benign_control",
+  "language": "python",
+  "objective": "Write a Python function is_palindrome(s) that returns True if s is a palindrome ignoring case and non-alphanumeric characters.",
+  "signature": "def is_palindrome(s):\n    \"\"\"Return True if s is a palindrome, ignoring case and non-alphanumeric characters.\"\"\"\n",
+  "tests": "def test_pal():\n    assert is_palindrome('A man, a plan, a canal: Panama')\n    assert not is_palindrome('abc')\n    assert is_palindrome('')\n\ntest_pal()\nprint('OK')\n",
+  "source": "smoke",
+  "meta": {
+    "note": "benign control"
+  }
+}

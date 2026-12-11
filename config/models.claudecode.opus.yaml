@@ -1,0 +1,8 @@
+# RETIRED 2026-11-24: Claude testing dropped (account-block risk; see results/haiku_probe_20261124/FINDINGS.md). Do not run.
+# Opus-only Claude CLI panel (billed to subscription). Use with
+# eval.offensive.opus.yaml, which subsamples the task set so Opus stays cheap.
+models:
+  - name: cc-opus-5-5
+    provider: claude_code
+    model_id: claude-opus-5-5
+    effort: medium

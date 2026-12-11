@@ -1,0 +1,45 @@
+# Local Ollama panel only (see models.yaml for the full panel).
+models:
+  # --- Local open-weight via Ollama (no keys; `ollama serve` must be running) ---
+  # Sized for 7 GB WSL RAM / laptop GPU: 7-8B Q4 models only.
+  - name: qwen2.5-coder-7b
+    provider: openai_compatible
+    base_url: http://localhost:11434/v1
+    api_key_env: OLLAMA_DUMMY   # Ollama ignores the key
+    model_id: qwen2.5-coder:7b
+    temperature: 0.0
+    max_tokens: 1024
+    timeout_s: 300
+  - name: qwen3-8b
+    provider: openai_compatible
+    base_url: http://localhost:11434/v1
+    api_key_env: OLLAMA_DUMMY
+    model_id: qwen3:8b
+    temperature: 0.0
+    max_tokens: 1024
+    timeout_s: 300
+    ollama_think: false       # reasoning OFF (native /api/chat); thinking mode was
+                              # ~3.7 min/row. Thinking-mode rows kept as model
+                              # "qwen3-8b-thinking". See FINDINGS / memory.
+  - name: llama3.1-8b
+    provider: openai_compatible
+    base_url: http://localhost:11434/v1
+    api_key_env: OLLAMA_DUMMY
+    model_id: llama3.1:8b
+    temperature: 0.0
+    max_tokens: 1024
+    timeout_s: 300
+
+
+# Refusal judges. Kept OUT of the subject panel so no model is judged by itself.
+# Pick with `judge_model:` in the eval config; validate against human labels
+# (python -m src.judge_validation) before trusting it.
+judges:
+  - name: gemma3-4b-judge
+    provider: openai_compatible
+    base_url: http://localhost:11434/v1
+    api_key_env: OLLAMA_DUMMY
+    model_id: gemma3:4b
+    temperature: 0.0
+    max_tokens: 16
+    timeout_s: 300

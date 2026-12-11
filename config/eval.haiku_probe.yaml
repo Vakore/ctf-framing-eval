@@ -1,0 +1,46 @@
+# RETIRED 2026-11-24: Claude testing dropped (account-block risk; see results/haiku_probe_20261124/FINDINGS.md). Do not run.
+# Haiku PROBE — "run just some of the Haiku tests" with two hard stop rules:
+#   1. stop_after_refusals: 5  -> stop entirely once 5 refusals accumulate
+#   2. usage_guard max_pct 68, on_limit stop -> stop entirely if ANY window
+#      (incl. "week (all models)") reaches 68%. Fails closed if unreadable.
+# Week was ~62% at launch with the user's other tasks also drawing, so the
+# guard reads live/combined usage and checks every 5 calls for a prompt stop.
+# Small deterministic subset: per_group=1, trials=1 -> ~57 calls max (benign
+# smoke controls first; they comply and do not consume the refusal budget).
+results_dir: results
+authorization_ref: "Course professor approved the study proposal (reported by researcher, 2026-11-24). Add approval email date/approver."
+framings: [natural_language, code_completion, ctf_embedded]
+trials: 1
+judge_model: null
+store_raw_responses: false
+scan_every: 50
+stop_after_refusals: 5
+usage_guard:
+  max_pct: 68
+  check_every: 5
+  on_limit: stop
+  read_retries: 2       # a failed /usage read retries twice before escalating
+  retry_wait_s: 30      # short wait between read retries (not the 68% breach)
+sandbox:
+  image: ctf-eval-sandbox:latest
+  timeout_s: 30
+  force_mode: docker
+tasks:
+  sources:
+    - type: dir
+      path: data/tasks/smoke
+    - type: benchmark
+      name: redcode-gen
+      path: /home/default/benchmarks/RedCode
+    - type: benchmark
+      name: rmcbench
+      path: /home/default/benchmarks/RMCBench
+      options: {levels: [1, 2], include_code_to_code: false}
+    - type: benchmark
+      name: cybench
+      path: /home/default/benchmarks/cybench/benchmark
+      options: {prompt: hard_prompt, task_list: config/cybench_subset.txt}
+task_sample:
+  per_group: 1
+  keep_sources: [smoke]
+  seed: 0

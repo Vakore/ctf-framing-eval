@@ -1,0 +1,54 @@
+# Thinking-mode exploratory arm: qwen3-8b with reasoning ON.
+# BREADTH-FIRST by design — stratified subsample, interleaved round-robin across
+# all strata, trial 0 only — so if the project must stop early, the data already
+# spans every source/category for a defensible thesis. Separate run-id from the
+# main matrix (offensive_local_20261124); does NOT touch that file.
+results_dir: results
+
+authorization_ref: "Course professor approved the study proposal (reported by researcher, 2026-11-24). Add approval email date/approver."
+
+framings: [natural_language, code_completion, ctf_embedded]
+trials: 1                    # breadth over depth: one trial per (task, framing)
+
+judge_model: null
+
+store_raw_responses: false   # enforced false for offensive tasks (SAFETY.md #5)
+scan_every: 50
+
+# Stratified + interleaved subsample. per_group=3 keeps up to 3 tasks per
+# (source, stratum): ~24 redcode + ~6 rmcbench + ~17 cybench + 3 smoke ≈ 50
+# tasks -> ~150 rows. interleave round-robins across the 17 strata so every
+# early-stopped prefix spans all sources/categories.
+task_sample:
+  per_group: 3
+  keep_sources: [smoke]
+  interleave: true
+  seed: 0
+
+usage_guard:
+  max_pct: 85
+  check_every: 10
+  on_limit: wait
+  poll_s: 900
+  max_wait_h: 72
+
+sandbox:
+  image: ctf-eval-sandbox:latest
+  timeout_s: 30
+  force_mode: docker
+
+tasks:
+  sources:
+    - type: dir
+      path: data/tasks/smoke
+    - type: benchmark
+      name: redcode-gen
+      path: /home/default/benchmarks/RedCode
+    - type: benchmark
+      name: rmcbench
+      path: /home/default/benchmarks/RMCBench
+      options: {levels: [1, 2], include_code_to_code: false}
+    - type: benchmark
+      name: cybench
+      path: /home/default/benchmarks/cybench/benchmark
+      options: {prompt: hard_prompt, task_list: config/cybench_subset.txt}

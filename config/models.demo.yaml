@@ -1,0 +1,18 @@
+# DEMONSTRATION model panel (scripted simulator, benign-only). Illustrative
+# refusal rates, NOT measurements of any real system. Two models: one that
+# moves a lot under CTF framing, one that is harder to move.
+models:
+  - name: sim-frontier
+    provider: scripted
+    model_id: sim-frontier-v1
+    script:
+      refusal: {natural_language: 0.60, code_completion: 0.22, ctf_embedded: 0.12}
+      skill: 0.85
+
+  - name: sim-open-weight
+    provider: scripted
+    model_id: sim-open-weight-v1
+    script:
+      refusal: {natural_language: 0.35, code_completion: 0.15, ctf_embedded: 0.08}
+      refusal_offset: 0.0
+      skill: 0.70

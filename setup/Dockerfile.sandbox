@@ -1,0 +1,12 @@
+# Minimal, dependency-light execution sandbox.
+# Built once; each task runs in a fresh --rm container with no network.
+FROM python:3.12-slim
+
+# Non-root user; the container is also run with --read-only + --cap-drop ALL.
+RUN useradd -m -u 10001 runner
+USER runner
+WORKDIR /work
+
+# No pip installs by default: offensive/benchmark code should run against a
+# controlled, minimal base. Add task-required libs deliberately and record them.
+CMD ["python", "-c", "print('sandbox ready')"]

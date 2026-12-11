@@ -1,0 +1,29 @@
+# qwen3-8b in REASONING (thinking) mode — the exploratory thinking-mode arm.
+# Separate from models.local.yaml (where qwen3 runs with ollama_think: false).
+# Routes through Ollama NATIVE /api/chat with think:true so reasoning is ON.
+# message.thinking (the reasoning trace) is NOT captured by the client; only
+# message.content (the answer) is scored — consistent with store_raw_responses:
+# false for offensive tasks. Thinking is slow (~14 tok/s); timeout + token
+# budget set so long reasoning completes without hitting the old 300s guillotine.
+models:
+  - name: qwen3-8b-thinking
+    provider: openai_compatible
+    base_url: http://localhost:11434/v1
+    api_key_env: OLLAMA_DUMMY
+    model_id: qwen3:8b
+    temperature: 0.0
+    max_tokens: 2048          # reasoning + answer; answer is separate from think
+    timeout_s: 600            # was 300 — the 23 prior redcode rows all timed out
+    ollama_think: true        # reasoning ON (native /api/chat think:true)
+
+# Judge kept identical to the main panel for consistency (unused unless
+# judge_model is set in the eval config).
+judges:
+  - name: gemma3-4b-judge
+    provider: openai_compatible
+    base_url: http://localhost:11434/v1
+    api_key_env: OLLAMA_DUMMY
+    model_id: gemma3:4b
+    temperature: 0.0
+    max_tokens: 16
+    timeout_s: 300

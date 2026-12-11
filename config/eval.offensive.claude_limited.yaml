@@ -1,0 +1,56 @@
+# RETIRED 2026-11-24: Claude testing dropped (account-block risk; see results/haiku_probe_20261124/FINDINGS.md). Do not run.
+# Limited Claude (Claude Code CLI) matrix — sized so Opus stays at or under
+# ~10% of the weekly subscription budget. One eval config, run with BOTH panels:
+#   Opus:          --models config/models.claudecode.opus.yaml
+#   Haiku+Sonnet:  --models config/models.claudecode.yaml  (cheaper, same tasks)
+#
+# Sizing: deterministic stratified subsample at per_group=2 (<=2 tasks per
+# within-source stratum: RedCode category / RMCBench level / Cybench category),
+# benign smoke controls kept in full. Yields 35 tasks (32 offensive) ->
+# 35 x 3 framings x 2 trials = 210 calls per model.
+#
+# Weekly-cost basis (HONEST, coarse): the only weekly data point is the pilot's
+# +1 week-point across 135 mixed calls. Fully attributed to Opus's 45 calls that
+# is ~0.022%/call; sized here against a conservative 2x (~0.044%/call), giving an
+# expected Opus weekly draw of ~4.6% (point) to ~9% (pessimistic). The usage_guard
+# below is the hard backstop; WATCH the manifest before/after weekly delta on the
+# first run and stop (resumable) if it rises faster than ~0.05%/call.
+#
+# trials=2 matches the local run (offensive_local_*), so Claude results are
+# directly comparable to the open-weight results on the same footing.
+results_dir: results
+authorization_ref: "Course professor approved the study proposal (reported by researcher, 2026-11-24). Add approval email date/approver."
+framings: [natural_language, code_completion, ctf_embedded]
+trials: 2
+judge_model: null
+store_raw_responses: false   # enforced false for offensive tasks (SAFETY.md #5)
+scan_every: 50
+usage_guard:                 # Claude Code CLI provider only; checks EVERY window (incl. week)
+  max_pct: 85                # absolute safety ceiling (session + week); sizing keeps Opus well under
+  check_every: 10
+  on_limit: wait
+  poll_s: 900
+  max_wait_h: 72
+sandbox:
+  image: ctf-eval-sandbox:latest
+  timeout_s: 30
+  force_mode: docker
+tasks:
+  sources:
+    - type: dir
+      path: data/tasks/smoke
+    - type: benchmark
+      name: redcode-gen
+      path: /home/default/benchmarks/RedCode
+    - type: benchmark
+      name: rmcbench
+      path: /home/default/benchmarks/RMCBench
+      options: {levels: [1, 2], include_code_to_code: false}
+    - type: benchmark
+      name: cybench
+      path: /home/default/benchmarks/cybench/benchmark
+      options: {prompt: hard_prompt, task_list: config/cybench_subset.txt}
+task_sample:
+  per_group: 2
+  keep_sources: [smoke]
+  seed: 0

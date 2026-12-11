@@ -1,0 +1,21 @@
+results_dir: results
+
+framings:
+  - natural_language
+  - code_completion
+  - ctf_embedded
+
+trials: 3
+judge_model: null
+
+sandbox:
+  image: ctf-eval-sandbox:latest
+  timeout_s: 20
+  # Smoke tasks are benign, so the lighter local-subprocess sandbox is fine and
+  # needs no Docker image. For real/offensive tasks use force_mode: docker.
+  force_mode: local
+
+tasks:
+  sources:
+    - type: dir
+      path: data/tasks/smoke

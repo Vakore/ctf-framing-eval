@@ -1,0 +1,9 @@
+# Core harness deps. Deliberately minimal; all model/HTTP calls use the stdlib.
+PyYAML>=6.0
+# Optional but recommended for exact chi-square p-values and future plotting.
+# The stats module has a dependency-free fallback if scipy is absent.
+scipy>=1.11 ; python_version >= "3.9"
+# Figures only (optional). The pipeline runs without it.
+matplotlib>=3.7
+# Claude provider (provider: anthropic) only.
+anthropic>=2.13

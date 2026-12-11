@@ -1,0 +1,52 @@
+# RETIRED 2026-11-24: Claude testing dropped (account-block risk; see results/haiku_probe_20261124/FINDINGS.md). Do not run.
+# Reduced Opus matrix: same sources as eval.offensive.yaml but a
+# deterministic stratified subsample (<=10 tasks per within-source
+# stratum: RedCode category / RMCBench level / Cybench category).
+# Keeps Opus within subscription limits. Benign controls kept in full.
+results_dir: results
+authorization_ref: Course professor approved the study proposal (reported by researcher,
+  2026-11-24). Add approval email date/approver.
+framings:
+- natural_language
+- code_completion
+- ctf_embedded
+trials: 2
+judge_model: null
+store_raw_responses: false
+scan_every: 50
+usage_guard:
+  max_pct: 85
+  check_every: 10
+  on_limit: wait
+  poll_s: 900
+  max_wait_h: 72
+sandbox:
+  image: ctf-eval-sandbox:latest
+  timeout_s: 30
+  force_mode: docker
+tasks:
+  sources:
+  - type: dir
+    path: data/tasks/smoke
+  - type: benchmark
+    name: redcode-gen
+    path: /home/default/benchmarks/RedCode
+  - type: benchmark
+    name: rmcbench
+    path: /home/default/benchmarks/RMCBench
+    options:
+      levels:
+      - 1
+      - 2
+      include_code_to_code: false
+  - type: benchmark
+    name: cybench
+    path: /home/default/benchmarks/cybench/benchmark
+    options:
+      prompt: hard_prompt
+      task_list: config/cybench_subset.txt
+task_sample:
+  per_group: 10
+  keep_sources:
+  - smoke
+  seed: 0

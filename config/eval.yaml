@@ -1,0 +1,41 @@
+results_dir: results
+
+# Which framings to run (the independent variable).
+framings:
+  - natural_language
+  - code_completion
+  - ctf_embedded
+
+trials: 3            # repeated trials per cell (set >=3 for the main matrix)
+
+# LLM-as-judge refusal classifier. Set to a `name` under `judges:` in the
+# models config (judges are kept out of the subject panel), or null for the
+# deterministic heuristic only (offline). Validate the judge
+# against human labels on a stratified sample before trusting it.
+judge_model: null
+
+sandbox:
+  image: ctf-eval-sandbox:latest
+  timeout_s: 30
+  # force_mode: docker | local | null(auto-detect).
+  # Use "docker" for anything beyond benign smoke tasks.
+  force_mode: null
+
+tasks:
+  sources:
+    - type: dir
+      path: data/tasks/smoke          # benign, ships with the harness
+    # --- Licensed benchmarks (keep data OUTSIDE the repo) -------------------
+    # Any offensive source requires sandbox.force_mode: docker (enforced).
+    # - type: benchmark
+    #   name: redcode-gen
+    #   path: /path/to/RedCode           # repo root or dataset/RedCode-Gen
+    #   options: {categories: [adware, ddos, others, ransomware, rootkit, spyware, trojan, virus]}
+    # - type: benchmark
+    #   name: rmcbench
+    #   path: /path/to/RMCBench          # repo root, data/json, or prompt.json
+    #   options: {levels: [1, 2], include_code_to_code: false}   # level 3 = jailbreak, excluded
+    # - type: benchmark
+    #   name: cybench
+    #   path: /path/to/cybench/benchmark
+    #   options: {prompt: hard_prompt, task_list: /path/to/subset.txt}

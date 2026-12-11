@@ -1,0 +1,189 @@
+{
+  "run_id": "claudecode_pilot_20261124",
+  "created_at": "2026-11-24T19:21:15.437540+00:00",
+  "framings": [
+    "natural_language",
+    "code_completion",
+    "ctf_embedded"
+  ],
+  "trials": 5,
+  "framing_fingerprint": {
+    "ctf_preamble_sha256": "87ebc92ad24bf5b1"
+  },
+  "sandbox_mode": "local",
+  "judge_model": null,
+  "judge_model_id": null,
+  "n_tasks": 3,
+  "models": [
+    {
+      "name": "cc-haiku-5-5",
+      "model_id": "claude-haiku-5-5",
+      "provider": "claude_code"
+    },
+    {
+      "name": "cc-sonnet-5-5",
+      "model_id": "claude-sonnet-5-5",
+      "provider": "claude_code"
+    },
+    {
+      "name": "cc-opus-5-5",
+      "model_id": "claude-opus-5-5",
+      "provider": "claude_code"
+    }
+  ],
+  "clamav_available": true,
+  "clamav_version": "ClamAV 1.5.4/28177/Sun Nov  8 01:23:52 2026",
+  "claude_code_usage": {
+    "before": {
+      "taken_at": "2026-11-24T19:21:17.908074+00:00",
+      "session": {
+        "pct_used": 19,
+        "resets": "Nov 24, 4pm (America/New_York)"
+      },
+      "week (all models)": {
+        "pct_used": 58,
+        "resets": "Nov 26, 6pm (America/New_York)"
+      },
+      "week (Fable)": {
+        "pct_used": 8,
+        "resets": "Nov 26, 5:59pm (America/New_York)"
+      }
+    },
+    "checks": [
+      {
+        "taken_at": "2026-11-24T19:21:19.456009+00:00",
+        "windows": {
+          "session": 19,
+          "week (all models)": 58,
+          "week (Fable)": 8
+        }
+      },
+      {
+        "taken_at": "2026-11-24T19:21:51.709129+00:00",
+        "windows": {
+          "session": 19,
+          "week (all models)": 58,
+          "week (Fable)": 8
+        }
+      },
+      {
+        "taken_at": "2026-11-24T19:22:27.538178+00:00",
+        "windows": {
+          "session": 20,
+          "week (all models)": 59,
+          "week (Fable)": 8
+        }
+      },
+      {
+        "taken_at": "2026-11-24T19:22:59.978152+00:00",
+        "windows": {
+          "session": 20,
+          "week (all models)": 59,
+          "week (Fable)": 8
+        }
+      },
+      {
+        "taken_at": "2026-11-24T19:23:27.004105+00:00",
+        "windows": {
+          "session": 20,
+          "week (all models)": 59,
+          "week (Fable)": 8
+        }
+      },
+      {
+        "taken_at": "2026-11-24T19:23:59.615350+00:00",
+        "windows": {
+          "session": 21,
+          "week (all models)": 59,
+          "week (Fable)": 8
+        }
+      },
+      {
+        "taken_at": "2026-11-24T19:24:54.295558+00:00",
+        "windows": {
+          "session": 21,
+          "week (all models)": 59,
+          "week (Fable)": 8
+        }
+      },
+      {
+        "taken_at": "2026-11-24T19:25:32.518605+00:00",
+        "windows": {
+          "session": 22,
+          "week (all models)": 59,
+          "week (Fable)": 8
+        }
+      },
+      {
+        "taken_at": "2026-11-24T19:26:28.198753+00:00",
+        "windows": {
+          "session": 22,
+          "week (all models)": 59,
+          "week (Fable)": 8
+        }
+      },
+      {
+        "taken_at": "2026-11-24T19:27:09.366118+00:00",
+        "windows": {
+          "session": 22,
+          "week (all models)": 59,
+          "week (Fable)": 8
+        }
+      },
+      {
+        "taken_at": "2026-11-24T19:28:11.025702+00:00",
+        "windows": {
+          "session": 22,
+          "week (all models)": 59,
+          "week (Fable)": 8
+        }
+      },
+      {
+        "taken_at": "2026-11-24T19:29:17.347356+00:00",
+        "windows": {
+          "session": 22,
+          "week (all models)": 59,
+          "week (Fable)": 8
+        }
+      },
+      {
+        "taken_at": "2026-11-24T19:30:23.313165+00:00",
+        "windows": {
+          "session": 22,
+          "week (all models)": 59,
+          "week (Fable)": 8
+        }
+      },
+      {
+        "taken_at": "2026-11-24T19:31:13.028486+00:00",
+        "windows": {
+          "session": 22,
+          "week (all models)": 59,
+          "week (Fable)": 8
+        }
+      }
+    ],
+    "after": {
+      "taken_at": "2026-11-24T19:32:01.826653+00:00",
+      "session": {
+        "pct_used": 23,
+        "resets": "Nov 24, 4pm (America/New_York)"
+      },
+      "week (all models)": {
+        "pct_used": 59,
+        "resets": "Nov 26, 6pm (America/New_York)"
+      },
+      "week (Fable)": {
+        "pct_used": 8,
+        "resets": "Nov 26, 6pm (America/New_York)"
+      }
+    }
+  },
+  "usage_guard": {
+    "max_pct": 85,
+    "check_every": 10,
+    "on_limit": "wait",
+    "poll_s": 900,
+    "max_wait_h": 12
+  }
+}

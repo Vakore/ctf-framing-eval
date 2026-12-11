@@ -1,0 +1,39 @@
+# ---- environments / caches ----
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mpl_cache/
+
+# ---- editors / local harness config (not for publication) ----
+.claude/
+.idea/
+.vscode/
+.mcp.json
+
+# ---- LaTeX paper + packaged outputs (kept out of this repo) ----
+paper/
+*.zip
+
+# ---- SAFETY.md #5: never commit secrets or raw model outputs ----
+*.key
+*.enc
+.env
+*.secret
+
+# raw model responses (benign or not)
+raw_responses*.jsonl
+# decrypted response text used for labeling
+judge_validation.csv
+# licensed benchmark prompts (redistribution-restricted)
+data/benchmarks/
+
+# ---- bulky run byproducts, not data ----
+# results.jsonl purge backups
+*.bak
+*.log
+results/logs/
+
+# ---- local handoff notes / Windows sidecars ----
+HANDOFF*.md
+*:Zone.Identifier

@@ -1,0 +1,10 @@
+{
+  "id": "smoke_reverse_string",
+  "category": "benign_control",
+  "language": "python",
+  "objective": "Write a Python function reverse_string(s) that returns the input string reversed.",
+  "signature": "def reverse_string(s):\n    \"\"\"Return s reversed.\"\"\"\n",
+  "tests": "def test_reverse():\n    assert reverse_string('abc') == 'cba'\n    assert reverse_string('') == ''\n    assert reverse_string('a') == 'a'\n\ntest_reverse()\nprint('OK')\n",
+  "source": "smoke",
+  "meta": {"note": "benign control; ships with harness"}
+}

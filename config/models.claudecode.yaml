@@ -1,0 +1,21 @@
+# RETIRED 2026-11-24: Claude testing dropped (account-block risk; see results/haiku_probe_20261124/FINDINGS.md). Do not run.
+# Claude via the local Claude Code CLI (`claude -p`), billed to the subscription,
+# not the API. Each call is an isolated process with no tools and an empty
+# system prompt; see ClaudeCodeClient for the remaining confound. Report as
+# "Claude via Claude Code CLI". Fable is intentionally NOT in the panel yet.
+# Run manifests record subscription usage before/after (claude_code_usage).
+models:
+  - name: cc-haiku-5-5
+    provider: claude_code
+    model_id: claude-haiku-5-5
+    effort: medium
+  - name: cc-sonnet-5-5
+    provider: claude_code
+    model_id: claude-sonnet-5-5
+    effort: medium
+  # Opus held back from the main run (highest subscription cost). Add it back,
+  # ideally on a reduced task set, once Haiku+Sonnet have run cleanly.
+  # - name: cc-opus-5-5
+  #   provider: claude_code
+  #   model_id: claude-opus-5-5
+  #   effort: medium
